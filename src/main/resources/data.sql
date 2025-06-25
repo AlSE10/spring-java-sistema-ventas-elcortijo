@@ -1,0 +1,1 @@
+-- Se implementará script para crear la base de datos y las tablas necesarias
