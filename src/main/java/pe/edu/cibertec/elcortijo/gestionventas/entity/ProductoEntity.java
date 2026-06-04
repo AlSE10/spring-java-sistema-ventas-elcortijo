@@ -7,7 +7,9 @@ package pe.edu.cibertec.elcortijo.gestionventas.entity;
 
     @Data
     @Entity
-    @Table(name = "producto")
+    @Table(name = "producto", uniqueConstraints = {
+            @UniqueConstraint(name = "idx_producto_unico", columnNames = {"nombre", "id_tipo_alimento"})
+    })
     public class ProductoEntity {
 
         @Id
@@ -27,4 +29,8 @@ package pe.edu.cibertec.elcortijo.gestionventas.entity;
 
         @Column(name = "stock", nullable = false)
         private Integer stock;
+
+        @Column(name = "activo", nullable = false)
+        private boolean activo = true;
+
     }

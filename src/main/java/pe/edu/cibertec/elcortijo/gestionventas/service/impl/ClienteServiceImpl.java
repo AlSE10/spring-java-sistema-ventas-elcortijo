@@ -10,4 +10,18 @@ public class ClienteServiceImpl extends GenericServiceImpl<ClienteEntity, Intege
     public ClienteServiceImpl(JpaRepository<ClienteEntity, Integer> repository) {
         this.repository = repository;
     }
+
+    @Override
+    public java.util.List<ClienteEntity> listarClientesActivos() {
+        return ((pe.edu.cibertec.elcortijo.gestionventas.repository.ClienteRepository) repository).findByActivoTrue();
+    }
+
+    @Override
+    public void desactivarCliente(Integer id) {
+        ClienteEntity cliente = repository.findById(id).orElse(null);
+        if (cliente != null) {
+            cliente.setActivo(false);
+            repository.save(cliente);
+        }
+    }
 }

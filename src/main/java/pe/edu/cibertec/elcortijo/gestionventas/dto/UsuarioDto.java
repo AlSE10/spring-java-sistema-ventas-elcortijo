@@ -1,4 +1,11 @@
 package pe.edu.cibertec.elcortijo.gestionventas.dto;
 
-public class UsuarioDto {
-}
+import java.util.List;
+
+public record UsuarioDto(
+        String dni,
+        String nombre,
+        String apellido,
+        String nombreCompleto,
+        List<String> roles
+) {}

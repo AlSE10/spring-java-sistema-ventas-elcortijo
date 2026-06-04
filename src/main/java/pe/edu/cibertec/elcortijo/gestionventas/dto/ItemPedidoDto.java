@@ -1,4 +1,6 @@
 package pe.edu.cibertec.elcortijo.gestionventas.dto;
 
-public class ItemPedidoDto {
-}
+public record ItemPedidoDto(
+        Integer idProducto,
+        Integer cantidad
+) {}

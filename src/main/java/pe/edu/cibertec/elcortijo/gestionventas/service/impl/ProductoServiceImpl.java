@@ -10,4 +10,18 @@ public class ProductoServiceImpl extends GenericServiceImpl<ProductoEntity, Inte
     public ProductoServiceImpl(JpaRepository<ProductoEntity, Integer> repository) {
         this.repository = repository;
     }
+
+    @Override
+    public java.util.List<ProductoEntity> listarProductosActivos() {
+        return ((pe.edu.cibertec.elcortijo.gestionventas.repository.ProductoRepository) repository).findByActivoTrue();
+    }
+
+    @Override
+    public void desactivarProducto(Integer id) {
+        ProductoEntity producto = repository.findById(id).orElse(null);
+        if (producto != null) {
+            producto.setActivo(false);
+            repository.save(producto);
+        }
+    }
 }

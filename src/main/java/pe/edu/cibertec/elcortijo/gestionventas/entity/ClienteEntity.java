@@ -27,4 +27,7 @@ package pe.edu.cibertec.elcortijo.gestionventas.entity;
 
         @Column(name = "direccion", length = 150)
         private String direccion;
+
+        @Column(name = "activo", nullable = false)
+        private boolean activo = true;
     }

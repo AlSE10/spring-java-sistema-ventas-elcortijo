@@ -2,7 +2,6 @@ package pe.edu.cibertec.elcortijo.gestionventas.entity;
 
     import jakarta.persistence.*;
     import lombok.Data;
-
     import java.math.BigDecimal;
 
     @Data
@@ -31,4 +30,5 @@ package pe.edu.cibertec.elcortijo.gestionventas.entity;
 
         @Column(name = "subtotal", nullable = false, precision = 10, scale = 2)
         private BigDecimal subtotal;
+
     }

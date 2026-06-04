@@ -1,4 +1,9 @@
 package pe.edu.cibertec.elcortijo.gestionventas.dto;
+import java.math.BigDecimal;
 
-public class DetallePedidoDto {
-}
+public record DetallePedidoDto(
+        String nombreProducto,
+        Integer cantidad,
+        BigDecimal precioUnitarioVenta,
+        BigDecimal subtotal
+) {}

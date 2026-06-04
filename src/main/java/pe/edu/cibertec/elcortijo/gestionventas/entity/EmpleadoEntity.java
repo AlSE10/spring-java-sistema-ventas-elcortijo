@@ -34,4 +34,10 @@ package pe.edu.cibertec.elcortijo.gestionventas.entity;
         @ManyToOne
         @JoinColumn(name = "id_rol_empleado", nullable = false)
         private RolEmpleadoCatalogoEntity rolEmpleado;
+
+        @Column(name = "activo", nullable = false)
+        private boolean activo = true;
+
+        @Column(name = "password", nullable = false)
+        private String password;
     }

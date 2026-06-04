@@ -2,6 +2,9 @@ package pe.edu.cibertec.elcortijo.gestionventas.entity;
 
         import jakarta.persistence.*;
         import lombok.Data;
+        import java.util.List;
+        import jakarta.persistence.OneToMany;
+        import jakarta.persistence.CascadeType;
 
         import java.time.LocalDate;
         import java.time.LocalTime;
@@ -36,4 +39,7 @@ package pe.edu.cibertec.elcortijo.gestionventas.entity;
 
             @OneToOne(mappedBy = "pedido", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
             private ComprobanteEntity comprobante;
+
+            @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
+            private java.util.List<DetallePedidoEntity> detalles;
         }
